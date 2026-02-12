@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "717245240569",
+    "project_id": "ecotrack-38a32",
+    "storage_bucket": "ecotrack-38a32.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:717245240569:android:5407442b4172207c0b3e28",
+        "android_client_info": {
+          "package_name": "com.example.ecotrack_new"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD71V5lyuzErERBthEaIKufG61gmG5vAcw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:717245240569:android:503f071cce22b7670b3e28",
+        "android_client_info": {
+          "package_name": "com.example.ecotrack_warp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD71V5lyuzErERBthEaIKufG61gmG5vAcw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

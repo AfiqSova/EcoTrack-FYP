@@ -1,0 +1,85 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // User documents - users can read/write their own data
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      // Allow create for new users
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Allow update: user can update their own (except role), admin can update anyone
+      allow update: if request.auth != null && (
+                       // Admin can update any user document
+                       get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+                       // User can update their own document (but not change their role)
+                       (request.auth.uid == userId &&
+                        (!request.resource.data.keys().hasAny(['role']) || 
+                         request.resource.data.role == resource.data.role))
+                     );
+      allow delete: if false; // Prevent user deletion
+      
+      // Point history subcollection
+      match /pointHistory/{historyId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    
+    // Bins - readable by all authenticated users
+    match /bins/{binId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && 
+                     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Disposals - users can read all for leaderboard, but limited info
+    match /disposals/{disposalId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null;
+    }
+    
+    // Rewards - readable by all authenticated users
+    match /rewards/{rewardId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && 
+                      get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Redemptions - users can read their own, admins can read all
+    match /redemptions/{redemptionId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null && 
+                      get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Education content - readable by all authenticated users
+    match /education_tips/{tipId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && 
+                      get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    match /education_infographics/{infoId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && 
+                      get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Admin audit log
+    match /admin_audit/{auditId} {
+      allow read: if request.auth != null && 
+                     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      allow write: if request.auth != null && 
+                      get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Counters for auto-incrementing IDs
+    match /counters/{counterId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+  }
+}

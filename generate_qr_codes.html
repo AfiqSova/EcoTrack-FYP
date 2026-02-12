@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack Bin QR Codes</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .qr-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .qr-card h2 {
+            margin-top: 0;
+            color: #2DD4BF;
+            font-size: 24px;
+        }
+        .qr-card .bin-type {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .qr-container {
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            border: 2px solid #2DD4BF;
+            border-radius: 8px;
+            padding: 10px;
+            background: white;
+            min-height: 270px;
+        }
+        .qr-container img {
+            display: block;
+        }
+        .qr-card .bin-id {
+            font-family: monospace;
+            background: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        .download-btn {
+            background: #2DD4BF;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        .download-btn:hover {
+            background: #25b8a3;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .info {
+            background: #e8f7f5;
+            border-left: 4px solid #2DD4BF;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .print-btn {
+            display: block;
+            margin: 20px auto;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .print-btn:hover {
+            background: #45a049;
+        }
+        @media print {
+            body {
+                background: white;
+            }
+            .info, .print-btn {
+                display: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🗑️ EcoTrack Smart Bin QR Codes</h1>
+    
+    <div class="info">
+        <strong>Instructions:</strong>
+        <ul>
+            <li>Each QR code is linked to a specific bin ID</li>
+            <li>Print these QR codes and attach them to the corresponding bins</li>
+            <li>Users scan the QR code to open the bin and dispose of items</li>
+            <li>Download individual QR codes or print all at once</li>
+        </ul>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print All QR Codes</button>
+
+    <div class="container">
+        <!-- Bin 001 - Plastic -->
+        <div class="qr-card">
+            <h2>Bin 001</h2>
+            <div class="bin-type">♻️ Plastic Bin</div>
+            <div class="qr-container" id="qr-bin001"></div>
+            <div class="bin-id">ID: bin_001</div>
+            <button class="download-btn" onclick="downloadQR('qr-bin001', 'bin_001_plastic.png')">
+                📥 Download
+            </button>
+        </div>
+
+        <!-- Bin 002 - Paper -->
+        <div class="qr-card">
+            <h2>Bin 002</h2>
+            <div class="bin-type">📄 Paper Bin</div>
+            <div class="qr-container" id="qr-bin002"></div>
+            <div class="bin-id">ID: bin_002</div>
+            <button class="download-btn" onclick="downloadQR('qr-bin002', 'bin_002_paper.png')">
+                📥 Download
+            </button>
+        </div>
+
+        <!-- Bin 003 - Metal -->
+        <div class="qr-card">
+            <h2>Bin 003</h2>
+            <div class="bin-type">🔩 Metal Bin</div>
+            <div class="qr-container" id="qr-bin003"></div>
+            <div class="bin-id">ID: bin_003</div>
+            <button class="download-btn" onclick="downloadQR('qr-bin003', 'bin_003_metal.png')">
+                📥 Download
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Wait for page to load
+        window.addEventListener('load', function() {
+            // Generate QR codes for each bin
+            const bins = [
+                { id: 'bin_001', elementId: 'qr-bin001' },
+                { id: 'bin_002', elementId: 'qr-bin002' },
+                { id: 'bin_003', elementId: 'qr-bin003' }
+            ];
+
+            bins.forEach(bin => {
+                new QRCode(document.getElementById(bin.elementId), {
+                    text: bin.id,
+                    width: 250,
+                    height: 250,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            });
+        });
+
+        // Function to download QR code as PNG
+        function downloadQR(containerId, filename) {
+            const container = document.getElementById(containerId);
+            const canvas = container.querySelector('canvas');
+            if (canvas) {
+                const url = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = url;
+                link.click();
+            }
+        }
+    </script>
+</body>
+</html>
